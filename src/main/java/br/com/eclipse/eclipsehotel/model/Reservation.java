@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -15,7 +15,7 @@ public class Reservation {
   @EmbeddedId
   private ReservationId reservationId;
 
-  public Reservation(Customer customer, Room room, Status status, LocalDateTime checkIn, LocalDateTime checkOut) {
+  public Reservation(Customer customer, Room room, Status status, LocalDate checkIn, LocalDate checkOut) {
     this.reservationId = new ReservationId(customer, room, status, checkIn, checkOut);
   }
 }
