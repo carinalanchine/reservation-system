@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -22,16 +22,12 @@ public class Customer {
   @Column(nullable = false)
   private String phone;
   @Column(name = "create_at", nullable = false)
-  private LocalDateTime createdAt;
+  private LocalDate createdAt;
 
   public Customer(String name, String email, String phone) {
     this.name = name;
     this.email = email;
     this.phone = phone;
-  }
-
-  @PrePersist
-  protected void onPrePersist() {
-    this.createdAt = LocalDateTime.now();
+    this.createdAt = LocalDate.now();
   }
 }
