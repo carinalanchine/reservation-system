@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,9 +21,9 @@ public class Room {
   @Column(nullable = false)
   private String type;
   @Column(nullable = false)
-  private Double price;
+  private BigDecimal price;
 
-  public Room(String roomNumber, String type, Double price) {
+  public Room(String roomNumber, String type, BigDecimal price) {
     this.roomNumber = roomNumber;
     this.type = type;
     this.price = price;
