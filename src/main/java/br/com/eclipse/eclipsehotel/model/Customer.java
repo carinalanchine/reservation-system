@@ -21,6 +21,9 @@ public class Customer {
   private String email;
   @Column(nullable = false)
   private String phone;
+  @OneToOne
+  @JoinColumn(name = "address_id", nullable = false)
+  private Address address;
   @Column(name = "create_at", nullable = false)
   private LocalDate createdAt;
 

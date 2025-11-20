@@ -24,7 +24,7 @@ public class CustomerController {
   @PostMapping
   public ResponseEntity<JsonResponse> create(@Valid @RequestBody CustomerDTO dto) {
     Customer customer = customerService.create(dto);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName(), customer.getAddress());
     JsonResponse response = new JsonResponse(true, "Customer created", responseDto);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
@@ -36,7 +36,7 @@ public class CustomerController {
     }
 
     Customer customer = customerService.get(id);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName(), customer.getAddress());
     JsonResponse response = new JsonResponse(true, "Customer found", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
@@ -48,7 +48,7 @@ public class CustomerController {
     }
 
     Customer customer = customerService.update(id, dto);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName(), customer.getAddress());
     JsonResponse response = new JsonResponse(true, "Customer updated", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
