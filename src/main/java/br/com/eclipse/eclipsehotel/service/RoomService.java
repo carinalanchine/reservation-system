@@ -4,6 +4,7 @@ import br.com.eclipse.eclipsehotel.exception.NotFoundException;
 import br.com.eclipse.eclipsehotel.model.Room;
 import br.com.eclipse.eclipsehotel.model.dto.RoomDTO;
 import br.com.eclipse.eclipsehotel.repository.RoomRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,6 +21,7 @@ public class RoomService {
     return newRoom;
   }
 
+  @Cacheable("room")
   public Room get(String id) {
     return roomRepository.findById(id).orElseThrow(() -> new NotFoundException("Room not found"));
   }

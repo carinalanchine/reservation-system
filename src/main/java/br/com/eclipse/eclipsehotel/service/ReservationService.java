@@ -6,6 +6,7 @@ import br.com.eclipse.eclipsehotel.exception.RoomUnavailableException;
 import br.com.eclipse.eclipsehotel.model.*;
 import br.com.eclipse.eclipsehotel.model.dto.ReservationDTO;
 import br.com.eclipse.eclipsehotel.repository.ReservationRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
@@ -49,15 +50,18 @@ public class ReservationService {
     return reservationRepository.save(reservation);
   }
 
+  @Cacheable("reservations-bydate")
   public List<Reservation> getReservationsBetweenDates(LocalDate start, LocalDate end) {
     return reservationRepository.findReservationsBetweenDates(start,end);
   }
 
+  @Cacheable("unavailable-rooms")
   public List<Room> getRoomsInUse() {
     return reservationRepository.findRoomsByStatus(Status.IN_USE);
   }
 
-  private Reservation get(ReservationDTO dto) {
+  @Cacheable("reservation")
+  public Reservation get(ReservationDTO dto) {
     ReservationId id = buildReservationId(dto);
     return reservationRepository.findById(id).orElseThrow(() -> new NotFoundException("Reservation not found"));
   }
