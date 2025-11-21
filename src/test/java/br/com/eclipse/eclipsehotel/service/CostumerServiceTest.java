@@ -23,7 +23,52 @@ public class CostumerServiceTest {
   @Mock
   private AddressService addressService;
   @InjectMocks
-  private CustomerService service;
+  private CustomerService customerService;
+
+  @Test
+  void createTest() {
+    Address address = new Address("asas-fdfd",
+            "343433",
+            "Lugar",
+            "Estado",
+            "Rua",
+            "Localidade"
+    );
+
+    CustomerDTO customerDto = new CustomerDTO("João",
+            "joao@gmail.com",
+            "992323",
+            "343433"
+    );
+    AddressDTO addressDTO = new AddressDTO("asas-fdfd",
+            "343433",
+            "Lugar",
+            "Estado",
+            "Rua",
+            "Localidade"
+    );
+
+    Mockito.when(addressService.getAddressByZipCode("343433")).thenReturn(address);
+    Mockito.when(addressService.buildAddressDTO(address)).thenReturn(addressDTO);
+    Mockito.when(customerRepository.save(Mockito.any(Customer.class)))
+            .thenAnswer(invocation -> {
+              Customer c = invocation.getArgument(0);
+              c.setId("abc-123");
+              return c;
+            });
+
+    CustomerDTO dto = customerService.create(customerDto);
+    assertNotNull(dto);
+    assertNotNull(dto.getId());
+    assertEquals(customerDto.getName(), dto.getName());
+    assertEquals(customerDto.getEmail(), dto.getEmail());
+    assertEquals(customerDto.getPhone(), dto.getPhone());
+    assertEquals(customerDto.getZipCode(), dto.getAddress().getZipCode());
+
+    Mockito.verify(addressService, Mockito.times(1)).getAddressByZipCode("343433");
+    Mockito.verify(customerRepository, Mockito.times(1)).save(Mockito.any(Customer.class));
+    Mockito.verify(addressService, Mockito.times(1)).buildAddressDTO(address);
+  }
 
   @Test
   void getTest() {
@@ -53,7 +98,7 @@ public class CostumerServiceTest {
     Mockito.when(customerRepository.findById(customerId)).thenReturn(Optional.of(customer));
     Mockito.when(addressService.buildAddressDTO(address)).thenReturn(addressDTO);
 
-    CustomerDTO dto = service.get(customerId);
+    CustomerDTO dto = customerService.get(customerId);
     assertNotNull(dto);
     assertEquals(customerId, dto.getId());
     assertEquals(customer.getName(), dto.getName());

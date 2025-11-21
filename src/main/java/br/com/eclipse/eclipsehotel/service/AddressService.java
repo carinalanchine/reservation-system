@@ -28,8 +28,11 @@ public class AddressService {
     address.setStreet(json.path("logradouro").asText(null));
     address.setNeighborhood(json.path("bairro").asText(null));
     address.setState(json.path("estado").asText(null));
-    address.setZipCode(json.path("cep").asText(null));
     address.setAddressDetails(json.path("localidade").asText(null));
+    address.setZipCode(json.path("cep").asText(null) != null
+                    ? json.path("cep").asText().replace("-", "")
+                    : null
+    );
 
     createAddress(address);
     return address;

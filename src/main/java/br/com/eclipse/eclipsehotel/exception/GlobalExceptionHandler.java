@@ -17,13 +17,9 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
   @ExceptionHandler(MethodArgumentNotValidException.class)
-  @ResponseStatus(HttpStatus.BAD_REQUEST)
-  public Map<String, Object> handleValidationExceptions() {
-    Map<String, Object> response = new HashMap<>();
-    response.put("success", false);
-    response.put("message", "One or more fields are invalid");
-    response.put("timestamp", LocalDateTime.now());
-    return response;
+  public ResponseEntity<Object> handleValidationExceptions() {
+    JsonResponse response = new JsonResponse(false, "One or more fields are invalid", null);
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
   }
 
   @ExceptionHandler(HttpErrorException.class)
