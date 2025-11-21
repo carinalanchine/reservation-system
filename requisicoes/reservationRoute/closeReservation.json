@@ -1,0 +1,26 @@
+PUT /reservations/close
+Content-Type: application/json
+
+{ 
+    "id": "8032831f-5b17-4a53-9178-ae3962cc0f7c",
+    "roomId": "7ef9c86c-1e00-4c32-b995-a2d2603918d8",
+    "customerId": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+    "checkIn": "2025-11-25",
+    "checkOut": "2025-11-30",
+    "status": "SCHEDULED"
+}
+
+200 OK
+{
+    "success": true,
+    "message": "Reservation closed",
+    "data": {
+        "id": "8032831f-5b17-4a53-9178-ae3962cc0f7c",
+        "customerId": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+        "roomId": "7ef9c86c-1e00-4c32-b995-a2d2603918d8",
+        "checkIn": "2025-11-25",
+        "checkOut": "2025-11-30",
+        "status": "CANCELLED"
+    },
+    "timestamp": "2025-11-21T17:03:48.516702953"
+}

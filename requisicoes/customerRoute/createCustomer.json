@@ -1,4 +1,4 @@
-POST /usuarios
+POST /customers
 Content-Type: application/json
 
 { 
