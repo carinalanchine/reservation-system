@@ -1,0 +1,23 @@
+GET /customers/cde4923c-ea5b-4a5b-b85c-5bb4ed916b86
+Content-Type: application/json
+
+200 OK
+{
+    "success": true,
+    "message": "Customer found",
+    "data": {
+        "id": "cde4923c-ea5b-4a5b-b85c-5bb4ed916b86",
+        "name": "Carina Lanchine",
+        "email": "carinalanchine@gmail.com",
+        "phone": "4344534532323",
+        "address": {
+            "id": "3ef8d2cd-adc6-4cb6-bcb7-5f78783cef48",
+            "zipCode": "24210000",
+            "addressDetails": "Niterói",
+            "state": "Rio de Janeiro",
+            "street": "Rua General Andrade Neves",
+            "neighborhood": "São Domingos"
+        }
+    },
+    "timestamp": "2025-11-21T16:45:38.262927645"
+}

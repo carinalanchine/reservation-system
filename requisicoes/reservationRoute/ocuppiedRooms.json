@@ -1,0 +1,16 @@
+GET /reservations/unavailable-rooms
+
+200 OK
+{
+    "success": true,
+    "message": "Rooms found",
+    "data": [
+        {
+            "id": "2683f60d-7559-4d63-9ea6-23c8f23cf206",
+            "roomNumber": "12",
+            "type": "wewe",
+            "price": 30.00
+        }
+    ],
+    "timestamp": "2025-11-21T17:11:32.359275355"
+}

@@ -1,0 +1,30 @@
+PUT /customers/cde4923c-ea5b-4a5b-b85c-5bb4ed916b86
+Content-Type: application/json
+
+{ 
+    "name": "Carina Lanchine",
+    "email": "carinalanchine@gmail.com",
+    "phone": "4344534532323",
+    "zipCode": "27336620"
+}
+
+200 OK
+{
+    "success": true,
+    "message": "Customer updated",
+    "data": {
+        "id": "cde4923c-ea5b-4a5b-b85c-5bb4ed916b86",
+        "name": "Carina Lanchine",
+        "email": "carinalanchine@gmail.com",
+        "phone": "4344534532323",
+        "address": {
+            "id": "e6e5465f-7b00-4826-bcd7-bcceb629250f",
+            "zipCode": "27336620",
+            "addressDetails": "Barra Mansa",
+            "state": "Rio de Janeiro",
+            "street": "Rua João Xavier Itaboraí",
+            "neighborhood": "Boa Vista"
+        }
+    },
+    "timestamp": "2025-11-21T16:47:29.499683696"
+}

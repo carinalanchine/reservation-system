@@ -1,0 +1,15 @@
+GET /rooms/409c9345-3acf-4739-bb07-72109e97e3fb
+Content-Type: application/json
+
+200 OK
+{
+    "success": true,
+    "message": "Room found",
+    "data": {
+        "id": "409c9345-3acf-4739-bb07-72109e97e3fb",
+        "roomNumber": "30",
+        "type": "vip",
+        "price": 200.00
+    },
+    "timestamp": "2025-11-21T16:54:04.168792931"
+}

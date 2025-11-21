@@ -1,0 +1,24 @@
+POST /reservations
+Content-Type: application/json
+
+{ 
+    "roomId": "7ef9c86c-1e00-4c32-b995-a2d2603918d8",
+    "customerId": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+    "checkIn": "2025-11-25",
+    "checkOut": "2025-11-30"
+}
+
+200 OK
+{
+    "success": true,
+    "message": "Reservation opened",
+    "data": {
+        "id": "8032831f-5b17-4a53-9178-ae3962cc0f7c",
+        "customerId": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+        "roomId": "7ef9c86c-1e00-4c32-b995-a2d2603918d8",
+        "checkIn": "2025-11-25",
+        "checkOut": "2025-11-30",
+        "status": "SCHEDULED"
+    },
+    "timestamp": "2025-11-21T17:00:55.600409821"
+}

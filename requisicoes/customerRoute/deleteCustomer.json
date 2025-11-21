@@ -1,0 +1,9 @@
+DELETE /customers/cde4923c-ea5b-4a5b-b85c-5bb4ed916b86
+Content-Type: application/json
+
+200 OK
+{
+    "success": true,
+    "message": "Customer deleted",
+    "timestamp": "2025-11-21T16:48:39.939141657"
+}

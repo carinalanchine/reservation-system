@@ -1,0 +1,21 @@
+POST /rooms
+Content-Type: application/json
+
+{ 
+    "type": "vip",
+    "price": 200.00,
+    "roomNumber": 30
+}
+
+201 Created
+{
+    "success": true,
+    "message": "Room created",
+    "data": {
+        "id": "409c9345-3acf-4739-bb07-72109e97e3fb",
+        "roomNumber": "30",
+        "type": "vip",
+        "price": 200.00
+    },
+    "timestamp": "2025-11-21T16:51:49.987897764"
+}

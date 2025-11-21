@@ -1,0 +1,68 @@
+GET /reservations/by-date?startDate=2025-11-20&endDate=2025-12-15
+
+200 OK
+{
+    "success": true,
+    "message": "Reservations found",
+    "data": [
+        {
+            "reservationId": {
+                "id": "8032831f-5b17-4a53-9178-ae3962cc0f7c",
+                "customer": {
+                    "id": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+                    "name": "Carina Lanchine",
+                    "email": "carinalanchine@gmail.com",
+                    "phone": "4344534532323",
+                    "address": {
+                        "id": "590003fc-1f19-4094-9e02-8caf9a2ef722",
+                        "zipCode": "24210000",
+                        "addressDetails": "Niterói",
+                        "state": "Rio de Janeiro",
+                        "street": "Rua General Andrade Neves",
+                        "neighborhood": "São Domingos"
+                    },
+                    "createdAt": "2025-11-21"
+                },
+                "room": {
+                    "id": "7ef9c86c-1e00-4c32-b995-a2d2603918d8",
+                    "roomNumber": "65",
+                    "type": "wedds",
+                    "price": 45.00
+                },
+                "checkIn": "2025-11-25",
+                "checkOut": "2025-11-30",
+                "status": "CANCELLED"
+            }
+        },
+        {
+            "reservationId": {
+                "id": "483bb833-ee20-4094-9a38-1c93591a3cf2",
+                "customer": {
+                    "id": "4c1ef114-e4a1-437c-b264-0338fab02cd1",
+                    "name": "Carina Lanchine",
+                    "email": "carinalanchine@gmail.com",
+                    "phone": "4344534532323",
+                    "address": {
+                        "id": "590003fc-1f19-4094-9e02-8caf9a2ef722",
+                        "zipCode": "24210000",
+                        "addressDetails": "Niterói",
+                        "state": "Rio de Janeiro",
+                        "street": "Rua General Andrade Neves",
+                        "neighborhood": "São Domingos"
+                    },
+                    "createdAt": "2025-11-21"
+                },
+                "room": {
+                    "id": "2683f60d-7559-4d63-9ea6-23c8f23cf206",
+                    "roomNumber": "12",
+                    "type": "wewe",
+                    "price": 30.00
+                },
+                "checkIn": "2025-11-30",
+                "checkOut": "2025-12-10",
+                "status": "SCHEDULED"
+            }
+        }
+    ],
+    "timestamp": "2025-11-21T17:09:01.948920101"
+}
