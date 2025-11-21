@@ -2,7 +2,7 @@ package br.com.eclipse.eclipsehotel.service;
 
 import br.com.eclipse.eclipsehotel.exception.NotFoundException;
 import br.com.eclipse.eclipsehotel.model.Room;
-import br.com.eclipse.eclipsehotel.model.dto.RoomDTO;
+import br.com.eclipse.eclipsehotel.dto.RoomDTO;
 import br.com.eclipse.eclipsehotel.repository.RoomRepository;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;

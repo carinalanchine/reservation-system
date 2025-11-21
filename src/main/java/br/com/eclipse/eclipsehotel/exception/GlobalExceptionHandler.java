@@ -1,6 +1,6 @@
 package br.com.eclipse.eclipsehotel.exception;
 
-import br.com.eclipse.eclipsehotel.model.dto.JsonResponse;
+import br.com.eclipse.eclipsehotel.dto.JsonResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -32,9 +32,9 @@ public class GlobalExceptionHandler {
     return ResponseEntity.status(ex.getStatusCode()).body(response);
   }
 
-//  @ExceptionHandler(Exception.class)
-//  public ResponseEntity<Object> handleException(Exception ex) {
-//    JsonResponse response = new JsonResponse(false, ex.getMessage(), null);
-//    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
-//  }
+  @ExceptionHandler(Exception.class)
+  public ResponseEntity<Object> handleException(Exception ex) {
+    JsonResponse response = new JsonResponse(false, ex.getMessage(), null);
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+  }
 }

@@ -1,4 +1,4 @@
-package br.com.eclipse.eclipsehotel.model.dto;
+package br.com.eclipse.eclipsehotel.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
@@ -29,6 +29,14 @@ public class CustomerDTO {
   }
 
   public CustomerDTO(String id, String name, String email, String phone, String zipCode) {
+    this.id = id;
+    this.name = name;
+    this.email = email;
+    this.phone = phone;
+    this.zipCode = zipCode;
+  }
+
+  public CustomerDTO(String name, String email, String phone, String zipCode) {
     this.name = name;
     this.email = email;
     this.phone = phone;

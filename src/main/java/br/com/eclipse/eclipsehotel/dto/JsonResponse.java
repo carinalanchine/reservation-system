@@ -1,4 +1,4 @@
-package br.com.eclipse.eclipsehotel.model.dto;
+package br.com.eclipse.eclipsehotel.dto;
 
 import lombok.Getter;
 import lombok.Setter;

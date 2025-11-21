@@ -4,7 +4,7 @@ import br.com.eclipse.eclipsehotel.exception.BadRequestException;
 import br.com.eclipse.eclipsehotel.exception.NotFoundException;
 import br.com.eclipse.eclipsehotel.exception.RoomUnavailableException;
 import br.com.eclipse.eclipsehotel.model.*;
-import br.com.eclipse.eclipsehotel.model.dto.ReservationDTO;
+import br.com.eclipse.eclipsehotel.dto.ReservationDTO;
 import br.com.eclipse.eclipsehotel.repository.ReservationRepository;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;

@@ -2,7 +2,7 @@ package br.com.eclipse.eclipsehotel.service;
 
 import br.com.eclipse.eclipsehotel.exception.ApiException;
 import br.com.eclipse.eclipsehotel.model.Address;
-import br.com.eclipse.eclipsehotel.model.dto.AddressDTO;
+import br.com.eclipse.eclipsehotel.dto.AddressDTO;
 import br.com.eclipse.eclipsehotel.repository.AddressRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -50,7 +50,8 @@ public class AddressService {
   }
 
   protected AddressDTO buildAddressDTO(Address address) {
-    return new AddressDTO(address.getZipCode(),
+    return new AddressDTO(address.getId(),
+            address.getZipCode(),
             address.getAddressDetails(),
             address.getState(),
             address.getStreet(),

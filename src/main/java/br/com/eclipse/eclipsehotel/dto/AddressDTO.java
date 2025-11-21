@@ -1,4 +1,4 @@
-package br.com.eclipse.eclipsehotel.model.dto;
+package br.com.eclipse.eclipsehotel.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,6 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AddressDTO {
+  private String id;
   private String zipCode;
   private String addressDetails;
   private String state;

@@ -1,8 +1,8 @@
 package br.com.eclipse.eclipsehotel.controller;
 
 import br.com.eclipse.eclipsehotel.exception.BadRequestException;
-import br.com.eclipse.eclipsehotel.model.dto.JsonResponse;
-import br.com.eclipse.eclipsehotel.model.dto.RoomDTO;
+import br.com.eclipse.eclipsehotel.dto.JsonResponse;
+import br.com.eclipse.eclipsehotel.dto.RoomDTO;
 import br.com.eclipse.eclipsehotel.service.RoomService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
