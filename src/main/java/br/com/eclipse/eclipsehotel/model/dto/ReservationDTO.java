@@ -16,6 +16,5 @@ public class ReservationDTO {
   String checkIn;
   @NotBlank
   String checkOut;
-  @NotBlank
   String status;
 }

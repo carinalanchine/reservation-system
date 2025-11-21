@@ -31,6 +31,18 @@ public class ReservationController {
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
+  @PutMapping("/close")
+  public ResponseEntity<JsonResponse> closeReservation(@Valid @RequestBody ReservationDTO dto) {
+    if (dto.getId() == null || dto.getId().isEmpty()) {
+      throw new BadRequestException("Reservation id is required");
+    }
+
+    Reservation reservation = reservationService.close(dto);
+    JsonResponse response = new JsonResponse(true,
+            "Reservation closed", reservation);
+    return ResponseEntity.status(HttpStatus.OK).body(response);
+  }
+
   @GetMapping("/unavailable-rooms")
   public ResponseEntity<JsonResponse> getUnavailableRooms() {
     List<Room> list = reservationService.getRoomsInUse();

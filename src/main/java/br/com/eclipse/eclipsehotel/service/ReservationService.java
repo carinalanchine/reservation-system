@@ -24,7 +24,40 @@ public class ReservationService {
     this.roomService = roomService;
   }
 
-  public Reservation get(ReservationDTO dto) {
+  public Reservation open(ReservationDTO dto) {
+    Customer customer = customerService.get(dto.getCustomerId());
+    Room room = roomService.get(dto.getRoomId());
+    LocalDate checkIn = LocalDate.parse(dto.getCheckIn());
+    LocalDate checkOut = LocalDate.parse(dto.getCheckOut());
+
+    if (checkIn.isAfter(checkOut)) {
+      throw new BadRequestException("Check-out date is after check-in date");
+    }
+    if (!isRoomAvailable(room, checkIn, checkOut)) {
+      throw new RoomUnavailableException();
+    }
+
+    Status status = checkIn.isAfter(LocalDate.now()) ? Status.SCHEDULED : Status.IN_USE;
+    Reservation reservation = new Reservation(customer, room, status, checkIn, checkOut);
+    return reservationRepository.save(reservation);
+  }
+
+  public Reservation close(ReservationDTO dto) {
+    Reservation reservation = get(dto);
+    Status status = defineFinishedReservationStatus(reservation);
+    reservation.getReservationId().setStatus(status);
+    return reservationRepository.save(reservation);
+  }
+
+  public List<Reservation> getReservationsBetweenDates(LocalDate start, LocalDate end) {
+    return reservationRepository.findReservationsBetweenDates(start,end);
+  }
+
+  public List<Room> getRoomsInUse() {
+    return reservationRepository.findRoomsByStatus(Status.IN_USE);
+  }
+
+  private Reservation get(ReservationDTO dto) {
     ReservationId id = buildReservationId(dto);
     return reservationRepository.findById(id).orElseThrow(() -> new NotFoundException("Reservation not found"));
   }
@@ -40,34 +73,24 @@ public class ReservationService {
     return new ReservationId(customer, room, status, checkIn, checkOut, id);
   }
 
-  public Reservation open(ReservationDTO dto) {
-    Customer customer = customerService.get(dto.getCustomerId());
-    Room room = roomService.get(dto.getRoomId());
-    LocalDate checkIn = LocalDate.parse(dto.getCheckIn());
-    LocalDate checkOut = LocalDate.parse(dto.getCheckOut());
-
-    if (checkIn.isAfter(checkOut)) {
-      throw new BadRequestException("Check-out date is after check-in date");
-    }
-    if (isRoomAvailable(room, checkIn, checkOut)) {
-      throw new RoomUnavailableException();
-    }
-
-    Status status = checkIn.isAfter(LocalDate.now()) ? Status.SCHEDULED : Status.IN_USE;
-    Reservation reservation = new Reservation(customer, room, status, checkIn, checkOut);
-    return reservationRepository.save(reservation);
-  }
-
   private boolean isRoomAvailable(Room room, LocalDate checkIn, LocalDate checkOut) {
     List<Reservation> list = reservationRepository.findReservationsBetweenDatesByRoom(checkIn,checkOut,room);
     return list.isEmpty();
   }
 
-  public List<Reservation> getReservationsBetweenDates(LocalDate start, LocalDate end) {
-    return reservationRepository.findReservationsBetweenDates(start,end);
-  }
+  private Status defineFinishedReservationStatus(Reservation reservation) {
+    LocalDate today = LocalDate.now();
+    LocalDate checkIn = reservation.getReservationId().getCheckIn();
+    LocalDate checkOut = reservation.getReservationId().getCheckOut();
 
-  public List<Room> getRoomsInUse() {
-    return reservationRepository.findRoomsByStatus(Status.IN_USE);
+    if (today.isBefore(checkIn)) {
+      return Status.CANCELLED;
+    }
+
+    if (today.isAfter(checkIn) && today.isBefore(checkOut)) {
+      return Status.ABSENCE;
+    }
+
+    return Status.FINISHED;
   }
 }
