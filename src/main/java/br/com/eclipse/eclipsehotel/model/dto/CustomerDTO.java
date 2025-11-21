@@ -1,14 +1,13 @@
 package br.com.eclipse.eclipsehotel.model.dto;
 
-import br.com.eclipse.eclipsehotel.model.Address;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@AllArgsConstructor
 @Getter
 @Setter
+@NoArgsConstructor
 public class CustomerDTO {
   private String id;
   @NotBlank
@@ -19,13 +18,20 @@ public class CustomerDTO {
   private String phone;
   @NotBlank
   private String zipCode;
-  private Address address;
+  private AddressDTO address;
 
-  public CustomerDTO(String id, String name, String email, String phone, Address address) {
+  public CustomerDTO(String id, String name, String email, String phone, AddressDTO address) {
     this.id = id;
     this.name = name;
     this.email = email;
     this.phone = phone;
     this.address = address;
+  }
+
+  public CustomerDTO(String id, String name, String email, String phone, String zipCode) {
+    this.name = name;
+    this.email = email;
+    this.phone = phone;
+    this.zipCode = zipCode;
   }
 }

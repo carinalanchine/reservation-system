@@ -1,7 +1,6 @@
 package br.com.eclipse.eclipsehotel.controller;
 
 import br.com.eclipse.eclipsehotel.exception.BadRequestException;
-import br.com.eclipse.eclipsehotel.model.Room;
 import br.com.eclipse.eclipsehotel.model.dto.JsonResponse;
 import br.com.eclipse.eclipsehotel.model.dto.RoomDTO;
 import br.com.eclipse.eclipsehotel.service.RoomService;
@@ -21,8 +20,7 @@ public class RoomController {
 
   @PostMapping
   public ResponseEntity<JsonResponse> create(@Valid @RequestBody RoomDTO dto) {
-    Room room = roomService.create(dto);
-    RoomDTO responseDto = new RoomDTO(room.getId(), room.getRoomNumber(), room.getType(), room.getPrice());
+    RoomDTO responseDto = roomService.create(dto);
     JsonResponse response = new JsonResponse(true, "Room created", responseDto);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
@@ -33,8 +31,7 @@ public class RoomController {
       throw new BadRequestException("Room id is required");
     }
 
-    Room room = roomService.get(id);
-    RoomDTO responseDto = new RoomDTO(room.getRoomNumber(), room.getType(), room.getId(), room.getPrice());
+    RoomDTO responseDto = roomService.get(id);
     JsonResponse response = new JsonResponse(true, "Room found", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
@@ -45,8 +42,7 @@ public class RoomController {
       throw new BadRequestException("Room id is required");
     }
 
-    Room room = roomService.update(id, dto);
-    RoomDTO responseDto = new RoomDTO(room.getRoomNumber(), room.getType(), room.getId(), room.getPrice());
+    RoomDTO responseDto = roomService.update(id, dto);
     JsonResponse response = new JsonResponse(true, "Room updated", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }

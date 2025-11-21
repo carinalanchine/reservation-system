@@ -14,13 +14,12 @@ public class Address {
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
   private String id;
-  @Column(name = "zip_code", nullable = false)
+  @Column(name = "zip_code")
   private String zipCode;
-  @Column(name = "address_details", nullable = false)
+  @Column(name = "address_details")
   private String addressDetails;
-  @Column(nullable = false)
   private String state;
-  @Column(nullable = false)
+  private String street;
   private String neighborhood;
 
   public Address(String zipCode, String addressDetails, String state, String neighborhood) {

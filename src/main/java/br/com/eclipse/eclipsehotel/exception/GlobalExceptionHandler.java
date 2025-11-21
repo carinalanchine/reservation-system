@@ -31,4 +31,10 @@ public class GlobalExceptionHandler {
     JsonResponse response = new JsonResponse(false, ex.getMessage(), null);
     return ResponseEntity.status(ex.getStatusCode()).body(response);
   }
+
+//  @ExceptionHandler(Exception.class)
+//  public ResponseEntity<Object> handleException(Exception ex) {
+//    JsonResponse response = new JsonResponse(false, ex.getMessage(), null);
+//    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+//  }
 }
