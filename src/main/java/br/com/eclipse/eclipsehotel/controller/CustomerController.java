@@ -1,13 +1,10 @@
 package br.com.eclipse.eclipsehotel.controller;
 
 import br.com.eclipse.eclipsehotel.exception.BadRequestException;
-import br.com.eclipse.eclipsehotel.model.Customer;
 import br.com.eclipse.eclipsehotel.model.dto.CustomerDTO;
 import br.com.eclipse.eclipsehotel.model.dto.JsonResponse;
 import br.com.eclipse.eclipsehotel.service.CustomerService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,8 +20,7 @@ public class CustomerController {
 
   @PostMapping
   public ResponseEntity<JsonResponse> create(@Valid @RequestBody CustomerDTO dto) {
-    Customer customer = customerService.create(dto);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = customerService.create(dto);
     JsonResponse response = new JsonResponse(true, "Customer created", responseDto);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
@@ -35,8 +31,7 @@ public class CustomerController {
       throw new BadRequestException("Customer id cannot be empty");
     }
 
-    Customer customer = customerService.get(id);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = customerService.get(id);
     JsonResponse response = new JsonResponse(true, "Customer found", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
@@ -47,8 +42,7 @@ public class CustomerController {
       throw new BadRequestException("Customer id cannot be empty");
     }
 
-    Customer customer = customerService.update(id, dto);
-    CustomerDTO responseDto = new CustomerDTO(customer.getId(), customer.getEmail(), customer.getPhone(), customer.getName());
+    CustomerDTO responseDto = customerService.update(id, dto);
     JsonResponse response = new JsonResponse(true, "Customer updated", responseDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }

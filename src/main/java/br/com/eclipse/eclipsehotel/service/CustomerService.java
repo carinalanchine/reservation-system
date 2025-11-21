@@ -15,34 +15,34 @@ public class CustomerService {
     this.customerRepository = customerRepository;
   }
 
-  public Customer create(CustomerDTO dto) {
+  public CustomerDTO create(CustomerDTO dto) {
     Customer newCustomer = new Customer(dto.getName(), dto.getEmail(), dto.getPhone());
     customerRepository.save(newCustomer);
-
-    return newCustomer;
+    return new CustomerDTO(newCustomer.getId(), newCustomer.getName(), newCustomer.getEmail(), newCustomer.getPhone());
   }
 
-  @Cacheable("customer")
-  public Customer get(String id) {
+  protected Customer findById(String id) {
     return customerRepository.findById(id).orElseThrow(() -> new NotFoundException("Customer not found"));
   }
 
   @Cacheable("customer")
-  public Customer getByEmail(String email) {
-    return customerRepository.findByEmail(email).orElseThrow(() -> new NotFoundException("Customer not found"));
+  public CustomerDTO get(String id) {
+    Customer customer = findById(id);
+    return new CustomerDTO(customer.getId(), customer.getName(), customer.getEmail(), customer.getPhone());
   }
 
-  public Customer update(String customerId, CustomerDTO dto) {
-    Customer customer = get(customerId);
+  public CustomerDTO update(String customerId, CustomerDTO dto) {
+    Customer customer = findById(customerId);
 
     customer.setEmail(dto.getEmail());
     customer.setPhone(dto.getPhone());
     customer.setName(dto.getName());
-    return customerRepository.save(customer);
+    customerRepository.save(customer);
+    return new CustomerDTO(customer.getId(), customer.getName(), customer.getEmail(), customer.getPhone());
   }
 
   public void delete(String customerId) {
-    Customer customer = get(customerId);
+    Customer customer = findById(customerId);
     customerRepository.delete(customer);
   }
 }

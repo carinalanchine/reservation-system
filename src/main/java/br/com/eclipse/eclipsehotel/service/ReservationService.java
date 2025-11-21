@@ -25,9 +25,13 @@ public class ReservationService {
     this.roomService = roomService;
   }
 
-  public Reservation open(ReservationDTO dto) {
-    Customer customer = customerService.get(dto.getCustomerId());
-    Room room = roomService.get(dto.getRoomId());
+  protected Reservation findById(ReservationId id) {
+    return reservationRepository.findById(id).orElseThrow(() -> new NotFoundException("Reservation not found"));
+  }
+
+  public ReservationDTO open(ReservationDTO dto) {
+    Customer customer = customerService.findById(dto.getCustomerId());
+    Room room = roomService.findById(dto.getRoomId());
     LocalDate checkIn = LocalDate.parse(dto.getCheckIn());
     LocalDate checkOut = LocalDate.parse(dto.getCheckOut());
 
@@ -40,14 +44,17 @@ public class ReservationService {
 
     Status status = checkIn.isAfter(LocalDate.now()) ? Status.SCHEDULED : Status.IN_USE;
     Reservation reservation = new Reservation(customer, room, status, checkIn, checkOut);
-    return reservationRepository.save(reservation);
+    reservationRepository.save(reservation);
+    return buildReservationDTO(reservation);
   }
 
-  public Reservation close(ReservationDTO dto) {
-    Reservation reservation = get(dto);
+  public ReservationDTO close(ReservationDTO dto) {
+    Reservation reservation = findById(buildReservationId(dto));
+    reservationRepository.delete(reservation);
     Status status = defineFinishedReservationStatus(reservation);
     reservation.getReservationId().setStatus(status);
-    return reservationRepository.save(reservation);
+    reservationRepository.save(reservation);
+    return buildReservationDTO(reservation);
   }
 
   @Cacheable("reservations-bydate")
@@ -61,20 +68,9 @@ public class ReservationService {
   }
 
   @Cacheable("reservation")
-  public Reservation get(ReservationDTO dto) {
-    ReservationId id = buildReservationId(dto);
-    return reservationRepository.findById(id).orElseThrow(() -> new NotFoundException("Reservation not found"));
-  }
-
-  private ReservationId buildReservationId(ReservationDTO dto) {
-    Customer customer = customerService.get(dto.getCustomerId());
-    Room room = roomService.get(dto.getRoomId());
-    String id = dto.getId();
-    Status status = Status.valueOf(dto.getStatus());
-    LocalDate checkIn = LocalDate.parse(dto.getCheckIn());
-    LocalDate checkOut = LocalDate.parse(dto.getCheckOut());
-
-    return new ReservationId(customer, room, status, checkIn, checkOut, id);
+  public ReservationDTO get(ReservationDTO dto) {
+    Reservation reservation = findById(buildReservationId(dto));
+    return buildReservationDTO(reservation);
   }
 
   private boolean isRoomAvailable(Room room, LocalDate checkIn, LocalDate checkOut) {
@@ -91,10 +87,30 @@ public class ReservationService {
       return Status.CANCELLED;
     }
 
-    if (today.isAfter(checkIn) && today.isBefore(checkOut)) {
+    if ((today.isEqual(checkIn) || today.isAfter(checkIn)) && today.isBefore(checkOut)) {
       return Status.ABSENCE;
     }
 
     return Status.FINISHED;
+  }
+
+  private ReservationDTO buildReservationDTO(Reservation reservation) {
+    return new ReservationDTO(reservation.getReservationId().getId(),
+            reservation.getReservationId().getCustomer().getId(),
+            reservation.getReservationId().getRoom().getId(),
+            reservation.getReservationId().getCheckIn().toString(),
+            reservation.getReservationId().getCheckOut().toString(),
+            reservation.getReservationId().getStatus().toString());
+  }
+
+    private ReservationId buildReservationId(ReservationDTO dto) {
+    Customer customer = customerService.findById(dto.getCustomerId());
+    Room room = roomService.findById(dto.getRoomId());
+    String id = dto.getId();
+    Status status = Status.valueOf(dto.getStatus());
+    LocalDate checkIn = LocalDate.parse(dto.getCheckIn());
+    LocalDate checkOut = LocalDate.parse(dto.getCheckOut());
+
+    return new ReservationId(id, customer, room, checkIn, checkOut, status);
   }
 }

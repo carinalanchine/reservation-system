@@ -10,7 +10,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -25,21 +24,19 @@ public class ReservationController {
 
   @PostMapping
   public ResponseEntity<JsonResponse> openReservation(@Valid @RequestBody ReservationDTO reservationDTO) {
-    Reservation reservation = reservationService.open(reservationDTO);
-    JsonResponse response = new JsonResponse(true,
-            "Reservation opened", reservation.getReservationId());
+    ReservationDTO reservationDto = reservationService.open(reservationDTO);
+    JsonResponse response = new JsonResponse(true,"Reservation opened", reservationDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
   @PutMapping("/close")
   public ResponseEntity<JsonResponse> closeReservation(@Valid @RequestBody ReservationDTO dto) {
-    if (dto.getId() == null || dto.getId().isEmpty()) {
+    if ((dto.getId() == null || dto.getId().isEmpty()) || (dto.getStatus() == null || dto.getStatus().isEmpty())) {
       throw new BadRequestException("Reservation id is required");
     }
 
-    Reservation reservation = reservationService.close(dto);
-    JsonResponse response = new JsonResponse(true,
-            "Reservation closed", reservation);
+    ReservationDTO reservationDto = reservationService.close(dto);
+    JsonResponse response = new JsonResponse(true, "Reservation closed", reservationDto);
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
