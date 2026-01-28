@@ -1,9 +1,0 @@
-DELETE /rooms/409c9345-3acf-4739-bb07-72109e97e3fb
-Content-Type: application/json
-
-200 OK
-{
-    "success": true,
-    "message": "Room deleted",
-    "timestamp": "2025-11-21T16:56:41.468590657"
-}
